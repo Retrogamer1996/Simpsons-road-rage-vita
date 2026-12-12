@@ -11,7 +11,7 @@ jobs:
       - name: Build eboot.bin and VPK
         run: |
           mkdir -p build sce_sys
-          arm-vita-eabi-g++ -O2 -Wall -std=c++17 main.cpp -lSceDisplay_stub -lSceGxm_stub -lSceCtrl_stub -lSceIofilemgr_stub -lSceAppUtil_stub -lScePower_stub -lSceLibKernel_stub -o build/app.elf
+          arm-vita-eabi-g++ -O2 -Wall -std=c++17 main.cpp -lSceDisplay_stub -lSceCtrl_stub -lSceIofilemgr_stub -lSceSysmem_stub -lSceLibKernel_stub -o build/app.elf
           vita-elf-create build/app.elf build/app.velf
           vita-make-fself -s build/app.velf build/eboot.bin
           vita-mksfoex -s TITLE_ID="ROADRAGE1" "Road Rage Vita" build/param.sfo
