@@ -1,0 +1,23 @@
+name: Build PS Vita VPK & EBOOT
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build eboot.bin and VPK
+        run: |
+          mkdir -p build sce_sys
+          arm-vita-eabi-g++ -O2 -Wall -std=c++17 main.cpp -lSceDisplay_stub -lSceGxm_stub -lSceCtrl_stub -lSceIofilemgr_stub -lSceAppUtil_stub -lScePower_stub -lSceKernel_stub -o build/app.elf
+          vita-elf-create build/app.elf build/app.velf
+          vita-make-fself -s build/app.velf build/eboot.bin
+          vita-mksfoex -s TITLE_ID="ROADRAGE1" "Road Rage Vita" build/param.sfo
+          vita-pack-vpk -s build/param.sfo -b build/eboot.bin App.vpk
+      - name: Upload App.vpk
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS-Vita-VPK
+          path: App.vpk
